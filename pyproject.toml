@@ -1,0 +1,13 @@
+[project]
+name = "pwscore-cli"
+version = "0.1.0"
+description = "Password strength scorer that never stores input."
+authors = [{ name = "O. Brooks" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pwscore = "pwscore.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pwscore*"]
