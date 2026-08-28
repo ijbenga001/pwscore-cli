@@ -6,4 +6,6 @@ Scores passwords by length and character classes. Reads one password per line fr
 printf 'correct horse battery staple\n' | python -m pwscore.cli --stdin
 ```
 
-Output is one line per password with score, label, length, and classes.
+Output is one line per password with score, label, length, and classes. Use `--json` or `--csv PATH` for machine-readable rows; exported rows contain no password text.
+
+Empty stdin produces no rows and exits zero.
