@@ -50,6 +50,13 @@ class CliTests(unittest.TestCase):
         self.assertEqual(payload['length'], 11)
         self.assertNotIn('Tr0ub4dor&3', stdout.getvalue())
 
+    def test_empty_stdin_emits_nothing(self) -> None:
+        stdin = io.StringIO('')
+        stdout = io.StringIO()
+        code = main(['--stdin', '--json'], stdin=stdin, stdout=stdout)
+        self.assertEqual(code, 0)
+        self.assertEqual(stdout.getvalue(), '')
+
     def test_csv_export_omits_password(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'scores.csv'
